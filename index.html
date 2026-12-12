@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ALPINE DROP — 3D 설산 스노우보드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Outfit:wght@600;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="3D 스노우보드 게임 화면"></canvas>
+
+    <!-- Speed rush vignette overlay -->
+    <div id="speed-vignette" class="speed-vignette" aria-hidden="true"></div>
+
+    <!-- In-Game Minimal Alpine HUD -->
+    <div id="hud" class="hud hidden">
+      <header class="hud-top">
+        <div class="hud-score-block">
+          <div class="hud-zone-line">
+            <span id="hud-zone-name">설원 능선</span>
+            <span class="hud-dot">·</span>
+            <span id="hud-steepness">26°</span>
+          </div>
+          <div class="hud-score-row">
+            <span id="hud-score" class="hud-score">0</span>
+            <span id="hud-combo-pill" class="hud-combo hidden">×1</span>
+          </div>
+          <div id="hud-combo-track" class="hud-combo-track hidden">
+            <div id="hud-combo-fill" class="hud-combo-fill"></div>
+          </div>
+          <div class="hud-best">최고 <span id="hud-best">0</span></div>
+          <div class="hud-lives-row" aria-label="남은 보호 횟수">
+            <span class="hud-lives-label">보호</span>
+            <div id="hud-lives" class="hud-lives">
+              <span class="life-pip active"></span>
+              <span class="life-pip active"></span>
+              <span class="life-pip active"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-camera" class="hud-icon-btn" type="button" title="카메라 시점 전환 (C)">
+            시점 (C)
+          </button>
+          <button id="btn-mute" class="hud-icon-btn" type="button" title="사운드 켜기/끄기">
+            사운드 켜짐
+          </button>
+          <button id="btn-pause" class="hud-icon-btn" type="button" title="일시정지 (P / Esc)">
+            일시정지
+          </button>
+        </div>
+      </header>
+
+      <!-- Center ephemeral feedback (tricks, zone transitions, notices) -->
+      <div id="trick-feed" class="trick-feed" aria-live="polite"></div>
+      <div id="zone-banner" class="zone-banner hidden" aria-live="polite">
+        <div id="zone-banner-title" class="zone-banner-title">설원 능선</div>
+        <div id="zone-banner-sub" class="zone-banner-sub">평균 경사 26°</div>
+      </div>
+      <div id="air-indicator" class="air-indicator hidden">
+        공중 트릭! <span id="air-time">0.0s</span>
+      </div>
+
+      <footer class="hud-bottom">
+        <div class="hud-speed-block">
+          <div class="hud-speed-value">
+            <span id="hud-speed">0</span>
+            <span class="hud-speed-unit">km/h</span>
+          </div>
+          <div class="hud-metrics-line">
+            <span>활강 <strong id="hud-distance">0m</strong></span>
+            <span class="hud-dot">·</span>
+            <span>고도 하강 <strong id="hud-drop">0m</strong></span>
+          </div>
+        </div>
+
+        <div class="hud-key-hint">
+          <span><strong>A / D</strong> 카빙·스핀</span>
+          <span><strong>W</strong> 가속·플립</span>
+          <span><strong>S</strong> 브레이크</span>
+          <span><strong>Space</strong> 점프</span>
+          <span><strong>Shift</strong> 그랩</span>
+        </div>
+      </footer>
+
+      <!-- Touch Controls for mobile / tablet -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-group">
+          <button class="touch-btn" data-touch="left" type="button">◀</button>
+          <button class="touch-btn" data-touch="right" type="button">▶</button>
+        </div>
+        <div class="touch-group">
+          <button class="touch-btn touch-btn-accent" data-touch="jump" type="button">점프</button>
+          <button class="touch-btn" data-touch="grab" type="button">그랩</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Opening Summit Title Overlay -->
+    <main id="menu-overlay" class="overlay overlay-menu">
+      <div class="menu-content">
+        <h1 class="hero-title">ALPINE DROP</h1>
+        <p class="hero-subtitle">눈 덮인 가파른 설산을 가르며 점프와 공중 트릭에 도전하세요.</p>
+
+        <button id="btn-start" class="primary-cta" type="button">활강 시작</button>
+
+        <div class="controls-grid" aria-label="조작 방법">
+          <div class="control-item">
+            <span class="control-key">A / D 또는 ◀ / ▶</span>
+            <span class="control-desc">설원 카빙 / 공중 스핀</span>
+          </div>
+          <div class="control-item">
+            <span class="control-key">W / S 또는 ▲ / ▼</span>
+            <span class="control-desc">자세 숙여 가속 / 브레이크 / 공중 플립</span>
+          </div>
+          <div class="control-item">
+            <span class="control-key">Space</span>
+            <span class="control-desc">점프 (점프대 끝에서 누르면 슈퍼 점프)</span>
+          </div>
+          <div class="control-item">
+            <span class="control-key">Shift 또는 E</span>
+            <span class="control-desc">공중 인디 그랩 보너스</span>
+          </div>
+        </div>
+
+        <div id="menu-best-row" class="menu-best hidden">
+          최고 기록 <strong id="menu-best-score">0</strong>점
+        </div>
+      </div>
+    </main>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay overlay-modal hidden">
+      <div class="modal-panel">
+        <h2 class="modal-title">일시정지</h2>
+        <p class="modal-desc">숨을 고르고 다시 가파른 설원으로 내려가세요.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-cta" type="button">계속 활강</button>
+          <button id="btn-pause-restart" class="secondary-cta" type="button">처음부터 다시 (R)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crash / Run Summary Overlay -->
+    <section id="crash-overlay" class="overlay overlay-modal hidden">
+      <div class="modal-panel">
+        <h2 class="modal-title">활강 종료</h2>
+        <p id="crash-reason" class="modal-desc">설산 장애물과 충돌했습니다.</p>
+
+        <div class="result-score-wrap">
+          <div class="result-score-label">최종 점수</div>
+          <div id="result-score" class="result-score">0</div>
+          <div id="result-new-best" class="result-new-best hidden">새 최고 기록 달성!</div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-cell">
+            <span class="stat-label">활강 거리</span>
+            <strong id="stat-distance" class="stat-val">0m</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">고도 하강</span>
+            <strong id="stat-drop" class="stat-val">0m</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">최고 속도</span>
+            <strong id="stat-speed" class="stat-val">0 km/h</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">성공 트릭</span>
+            <strong id="stat-tricks" class="stat-val">0회</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-restart" class="primary-cta" type="button">다시 활강 (Space)</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
