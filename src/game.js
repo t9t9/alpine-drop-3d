@@ -17,6 +17,7 @@ import {
 import { AlpineWorld } from './world.js';
 import { SnowboardRider } from './rider.js';
 import { AlpineAudio } from './audio.js';
+import { t } from './i18n.js';
 
 const STORAGE_KEY_BEST = 'alpine_drop_best_v1';
 
@@ -306,7 +307,8 @@ export class SnowboardGame {
 
   cycleCamera() {
     this.cameraMode = (this.cameraMode + 1) % 3;
-    this.ui.onNotice(`카메라: ${this.cameraModeNames[this.cameraMode]}`);
+    const dict = t();
+    this.ui.onNotice(dict.cameraNotice(dict.cameraModes[this.cameraMode]));
   }
 
   toggleMute() {
@@ -659,7 +661,7 @@ export class SnowboardGame {
           this.shakeStrength = 0.3;
           this.audio.playLanding(1.0);
           this.world.emitSpray(p.x, p.y, p.z, 0, 3.6, 0, 24, 3.2);
-          this.ui.onNotice('거친 착지! 자세를 바로잡았습니다');
+          this.ui.onNotice(t().events.roughLanding);
         } else {
           // Clean landing! Award trick combos!
           p.landingSquash = Math.min(1, 0.45 + p.airTime * 0.45);
@@ -703,7 +705,7 @@ export class SnowboardGame {
     if (feature && feature.id !== this.lastFeatureId && this.featureCooldown <= 0) {
       this.lastFeatureId = feature.id;
       this.featureCooldown = 5.5;
-      this.ui.onNotice(`${feature.title} · ${feature.sub}`);
+      this.ui.onNotice(t().features[feature.id] || `${feature.title} · ${feature.sub}`);
     } else if (!feature) {
       this.lastFeatureId = null;
     }
@@ -716,7 +718,7 @@ export class SnowboardGame {
       this.audio.playGatePass();
       if (p.lives < p.maxLives) {
         p.lives += 1;
-        this.ui.onNotice('구간 진입 보너스: 보호 +1 회복!');
+        this.ui.onNotice(t().events.zoneHeal);
       }
     }
 
@@ -738,33 +740,34 @@ export class SnowboardGame {
 
   evaluateAirTricks() {
     const p = this.p;
+    const tr = t().tricks;
     const labels = [];
     let trickPts = 0;
 
     // Spins (180° increments, forgiving threshold)
     const spinDeg = Math.floor((p.totalSpin * 180) / Math.PI / 150) * 180;
     if (spinDeg >= 180) {
-      labels.push(`${spinDeg}° 스핀`);
+      labels.push(tr.spin(spinDeg));
       trickPts += (spinDeg / 180) * 180;
     }
 
     // Flips
     const flipCount = Math.floor((p.totalFlip + 0.85) / (Math.PI * 2));
     if (flipCount >= 1) {
-      const flipName = p.flipAngle > 0 ? '백플립' : '프론트플립';
-      labels.push(flipCount > 1 ? `더블 ${flipName}` : flipName);
+      const flipName = p.flipAngle > 0 ? tr.backflip : tr.frontflip;
+      labels.push(flipCount > 1 ? `${tr.doublePrefix}${flipName}` : flipName);
       trickPts += flipCount * 420;
     }
 
     // Indy Grab
     if (p.grabTime >= 0.28) {
-      labels.push('인디 그랩');
+      labels.push(tr.indyGrab);
       trickPts += Math.round(220 + p.grabTime * 200);
     }
 
     // Big Air bonus
     if (p.airTime >= 1.15) {
-      labels.push('빅 에어');
+      labels.push(tr.bigAir);
       trickPts += Math.round(p.airTime * 160);
     }
 
@@ -795,14 +798,12 @@ export class SnowboardGame {
       this.shakeStrength = 0.55;
       this.audio.playLanding(1.1);
       this.world.emitSpray(p.x, p.y + 0.5, p.z, pushDir * 3.5, 4.2, -1.5, 24, 3.2);
-      this.ui.onNotice(`충돌 방어! 남은 보호 ${p.lives}회`);
+      this.ui.onNotice(t().events.bumpAbsorb(p.lives));
       return;
     }
 
     p.lives = 0;
-    const label = ob.type === 'tree'
-      ? '소나무와 여러 차례 충돌해 활강이 종료되었습니다.'
-      : '설산 바위와 여러 차례 충돌해 활강이 종료되었습니다.';
+    const label = ob.type === 'tree' ? t().events.crashTree : t().events.crashRock;
     this.triggerCrash(label);
   }
 
@@ -820,14 +821,14 @@ export class SnowboardGame {
           p.speedSurgeTimer = 2.1;
           p.speed = Math.min(48, p.speed + 6.0);
           this.audio.playGatePass();
-          this.addComboPoints(260, '스피드 게이트 돌파!');
+          this.addComboPoints(260, t().events.speedGate);
 
           if (p.lives < p.maxLives) {
             p.gatesTowardHeal += 1;
             if (p.gatesTowardHeal >= 3) {
               p.gatesTowardHeal = 0;
               p.lives += 1;
-              this.ui.onNotice('게이트 3회 돌파: 보호 +1 회복!');
+              this.ui.onNotice(t().events.gateHeal);
             }
           }
 
@@ -879,7 +880,7 @@ export class SnowboardGame {
         if (ob.type === 'tree' && dist2d < ob.radius + 0.7) {
           this.world.emitSpray(ob.x, p.y + 1.2, ob.z, 0, 2.4, 0, 10, 2.0);
         }
-        this.addComboPoints(140, '아슬아슬 회피!');
+        this.addComboPoints(140, t().events.nearMiss);
       }
     }
   }
@@ -1020,7 +1021,8 @@ export class SnowboardGame {
       airborne: !p.grounded,
       airTime: p.airTime,
       surge: p.speedSurgeTimer > 0,
-      zoneName: zone.name,
+      zoneId: zone.id,
+      zoneName: (t().zones[zone.id] || t().zones[1]).name,
       steepness: Math.max(12, Math.round(this.smoothedSlopeDeg)),
       force
     });

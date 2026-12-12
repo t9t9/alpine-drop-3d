@@ -436,6 +436,13 @@ body {
   );
 }
 
+.menu-lang-btn {
+  position: fixed;
+  top: clamp(16px, 2.4vw, 28px);
+  right: clamp(16px, 2.4vw, 28px);
+  z-index: 25;
+}
+
 .menu-content {
   width: min(760px, 100%);
   text-align: center;

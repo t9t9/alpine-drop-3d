@@ -1,50 +1,61 @@
-# ALPINE DROP — 3D 설산 스노우보드 게임
+# ALPINE DROP — 3D Steep Mountain Snowboard Game
 
-눈 덮인 가파른 알프스 설산을 가르며 카빙, 점프, 공중 트릭을 즐길 수 있는 **Three.js + WebGL 기반 3D 스노우보드 게임**입니다.
+**English** | [한국어](README.ko.md)
 
-![ALPINE DROP 타이틀 화면](screenshots/01_title.png)
+A 3D alpine snowboarding game built with **Three.js, WebGL PBR shaders, and procedural Web Audio**, featuring steep snow-covered mountains, dynamic landforms, big-air tricks, and an instant in-game **English / Korean (한국어)** language toggle.
 
-## 스크린샷
+![ALPINE DROP Summit Title Screen](screenshots/01_title.png)
 
-| 근접 체이스 카빙 | 스피드 게이트 돌파 |
+## Screenshots
+
+| Close Chase View Carving | Slalom Speed Gate |
 | :---: | :---: |
-| ![근접 카빙](screenshots/02_carve.png) | ![스피드 게이트](screenshots/03_speed_gate.png) |
+| ![Close Chase Carving](screenshots/02_carve.png) | ![Slalom Speed Gate](screenshots/03_speed_gate.png) |
 
-| 공중 점프 트릭 | 40°+ 절벽 급강하 & 알펜글로우 |
+| Mid-Air Indy Grab Trick | 40°+ Cliff Drop & Alpenglow |
 | :---: | :---: |
-| ![공중 점프 트릭](screenshots/04_big_air_trick.png) | ![절벽 급강하](screenshots/05_cliff_drop.png) |
+| ![Mid-Air Trick](screenshots/04_big_air_trick.png) | ![Cliff Plunge](screenshots/05_cliff_drop.png) |
 
-![와이드 알파인 뷰](screenshots/06_wide_alpine.png)
+![Wide Alpine Panorama View](screenshots/06_wide_alpine.png)
 
-## 핵심 구현 요소
+## Core Features & Architecture
 
-- **절차적 다이나믹 알파인 지형 (`src/terrain.js`)**
-  - 청크 순환 방식으로 무한 생성되는 급경사 설산 슬로프(`설원 능선` → `가파른 협곡` → `블랙 다이아몬드`)
-  - 185m 주기 계단식 **절벽 급강하(Cornice Drop)**, 좁은 **빙하 협곡**과 넓은 **파우더 분지**의 교차, 슈퍼-G **뱅크드 S커브**, 중앙 스파인 **쌍둥이 능선**
-  - 512×512 프로시저럴 바람결(Sastrugi) 노멀·러프니스·알베도 맵, 시점 반응형 **눈 결정 마이크로 반짝임(Snow Sparkle)** 셰이더, 리지드 노이즈 원거리 알프스 연봉 및 구름 낀 대기 스카이 돔
-- **PBR 조명 · 환경광(IBL) · 후처리 (`src/game.js`)**
-  - 설산 하늘/눈 반사 기반 **PMREM 환경 맵**, `EffectComposer` + `UnrealBloomPass` + `ACESFilmic` 톤매핑, 실시간 추적 태양 그림자
-  - 근접 **체이스 뷰**, **액션 뷰**, **와이드 뷰** 3종 카메라(`C`) + 뱅크 롤 및 속도·경사 연동 동적 FOV
-- **설산 월드 & 파티클 효과 (`src/world.js`)**
-  - 5단 유기적 가문비나무, 화강암 바위, 코듀로이 정설 점프대, 펄럭이는 슬라럼 스피드 게이트, 능선 위 목조 산장과 스키 리프트 철탑
-  - 셰이더 기반 파우더 눈보라 파티클, 음영 처리된 보드 카빙 트랙, 실시간 강설 효과
-- **3D 스노우보더 & 초보자 친화 물리 (`src/rider.js`, `src/game.js`)**
-  - 클리어코트 캠버 보드, 미러 고글, 관절 팔(앞팔 진행 방향 리드 + 뒷팔 카운터밸런스) 및 좌우 카빙·그랩 애니메이션
-  - **보호 3칸(라이프)** + 충돌 시 자동 회피 및 2.4초 무적 보호, 게이트 3회 돌파/새 구간 진입 시 보호 회복, 공중 자동 수평 보정 및 거친 착지 완화
-- **프로시저럴 Web Audio 사운드 (`src/audio.js`)**
-  - 외부 음원 없이 실시간 합성하는 설질 카빙 마찰음, 산악 바람 소리, 점프·착지·콤보·게이트 효과음
+- **Dynamic Procedural Alpine Terrain (`src/terrain.js`)**
+  - Endless chunk-recycled steep downhill mountain progressing through **Alpine Ridge** → **Steep Gorge** → **Black Diamond** zones with smooth atmospheric shifts from crisp morning blue to golden alpenglow.
+  - Dramatic terrain variety: **40°+ terraced cornice cliff drops** every ~185m, alternating **narrow glacial chutes** and **open powder bowls**, Super-G **banked S-curves**, and sculpted central **twin-ridge snow spines**.
+  - 512×512 procedural wind-swept **sastrugi snow normal, roughness, and albedo maps**, view-dependent **snow crystal micro-sparkle** shader, stratified rocky canyon cliffs, ridged-FBM distant alpine massifs, and a Rayleigh/Mie cloud sky dome.
+- **PBR Lighting, IBL & Post-Processing (`src/game.js`)**
+  - Procedural **PMREM alpine environment map** for crisp reflections on chrome-mirrored ski goggles, clearcoat snowboard, and metallic lift poles.
+  - `EffectComposer` + `UnrealBloomPass` + `ACESFilmic` tone mapping with real-time rider-tracking directional shadows.
+  - 3 switchable camera views (`C`): tight **Chase View**, low **Action View**, and panoramic **Wide View**, complete with carving bank roll and speed/slope-reactive FOV.
+- **Rich Alpine World & Particle Effects (`src/world.js`)**
+  - Organic 5-tier snow-draped spruce trees with bark & needle textures, fractured granite boulders, corduroy groomed snow kickers, fluttering World Cup slalom gates, warm-lit ridge chalets, and steel ski-lift pylons.
+  - Custom shader billowing **powder snow spray**, recessed shaded **carve tracks**, and ambient 3D falling snow.
+- **Articulated 3D Snowboarder & Beginner-Friendly Physics (`src/rider.js`, `src/game.js`)**
+  - Rounded twin-tip camber board, mirrored goggles, and articulated arms (front/left arm leading downslope toward the direction of travel, back/right arm counterbalancing turns).
+  - **3-Shield protection system** with smooth glancing deflection and 2.4s invulnerability after an impact, shield regeneration every 3 speed gates or new zone entry, mid-air auto-leveling, and soft rough-landing recovery (no instant game-over on missed flips).
+- **Procedural Web Audio Engine (`src/audio.js`)**
+  - Zero external audio assets: real-time synthesized snow-carving hiss modulated by speed & edge angle, alpine wind rush, jump pops, landing thuds, gate chords, and rising combo chimes.
+- **Bilingual UI (`src/i18n.js`)**
+  - Built-in **English / 한국어** toggle on both the title screen and in-game HUD.
 
-## 조작 방법
+## Controls
 
-- `A / D` 또는 `◀ / ▶`: 좌우 카빙 / 공중 스핀
-- `W / S` 또는 `▲ / ▼`: 자세 숙여 가속 / 파워 브레이크 / 공중 플립
-- `Space`: 점프 (점프대 끝에서 누르면 슈퍼 점프)
-- `Shift` 또는 `E`: 공중 인디 그랩
-- `C`: 카메라 시점 전환 · `P / Esc`: 일시정지 · `R`: 재시작
+| Key | Action |
+| :--- | :--- |
+| `A / D` or `◀ / ▶` | Carve left/right · Mid-air spin (180°–720°+) |
+| `W / S` or `▲ / ▼` | Aero tuck / Power brake · Mid-air frontflip / backflip |
+| `Space` | Ollie jump (press at kicker lip for Super Boost) |
+| `Shift` or `E` | Mid-air Indy Grab bonus |
+| `C` | Cycle camera view (Chase / Action / Wide) |
+| `P` or `Esc` | Pause |
+| `R` | Instant restart |
 
-## 로컬 실행
+## Quick Start
 
 ```bash
 npm install
 npm run dev
 ```
+
+Open `http://localhost:5173/` in your browser to ride.

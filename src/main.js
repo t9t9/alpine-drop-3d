@@ -1,5 +1,6 @@
 import './style.css';
 import { SnowboardGame } from './game.js';
+import { getLang, toggleLang, t } from './i18n.js';
 
 const canvas = document.getElementById('game-canvas');
 const hud = document.getElementById('hud');
@@ -41,9 +42,36 @@ const elStatSpeed = document.getElementById('stat-speed');
 const elStatTricks = document.getElementById('stat-tricks');
 
 let zoneBannerTimer = null;
+let isMuted = false;
 
 function formatNum(n) {
-  return Number(n).toLocaleString('ko-KR');
+  return Number(n).toLocaleString(getLang() === 'en' ? 'en-US' : 'ko-KR');
+}
+
+function applyLanguageUI() {
+  const dict = t();
+  document.title = dict.pageTitle;
+  document.documentElement.lang = getLang();
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (typeof dict[key] === 'string') {
+      el.textContent = dict[key];
+    }
+  });
+
+  const btnMuteEl = document.getElementById('btn-mute');
+  if (btnMuteEl) {
+    btnMuteEl.textContent = isMuted ? dict.hudSoundOff : dict.hudSoundOn;
+  }
+
+  ['btn-lang-menu', 'btn-lang-hud'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.textContent = dict.langToggleBtn;
+      btn.title = dict.langToggleTitle;
+    }
+  });
 }
 
 function showToast(label, points = null, combo = 1) {
@@ -123,8 +151,9 @@ const game = new SnowboardGame(canvas, {
 
   onZoneBanner(zone) {
     clearTimeout(zoneBannerTimer);
-    elZoneBannerTitle.textContent = zone.name;
-    elZoneBannerSub.textContent = `평균 경사 ${zone.steepness}°`;
+    const zInfo = t().zones[zone.id] || t().zones[1];
+    elZoneBannerTitle.textContent = zInfo.name;
+    elZoneBannerSub.textContent = zInfo.sub(zone.steepness);
     elZoneBanner.classList.remove('hidden');
     // Restart animation cleanly
     elZoneBanner.style.animation = 'none';
@@ -142,7 +171,7 @@ const game = new SnowboardGame(canvas, {
     elStatDistance.textContent = `${formatNum(summary.distance)}m`;
     elStatDrop.textContent = `${formatNum(summary.altitudeDrop)}m`;
     elStatSpeed.textContent = `${summary.topSpeedKmh} km/h`;
-    elStatTricks.textContent = `${summary.tricksLanded}회`;
+    elStatTricks.textContent = t().tricksUnit(summary.tricksLanded);
 
     if (summary.bestScore > 0) {
       elMenuBestRow.classList.remove('hidden');
@@ -150,6 +179,8 @@ const game = new SnowboardGame(canvas, {
     }
   }
 });
+
+applyLanguageUI();
 
 // Show saved best score on start screen if available
 if (game.bestScore > 0) {
@@ -167,8 +198,19 @@ document.getElementById('btn-camera').addEventListener('click', () => game.cycle
 
 const btnMute = document.getElementById('btn-mute');
 btnMute.addEventListener('click', () => {
-  const muted = game.toggleMute();
-  btnMute.textContent = muted ? '음소거됨' : '사운드 켜짐';
+  isMuted = game.toggleMute();
+  btnMute.textContent = isMuted ? t().hudSoundOff : t().hudSoundOn;
+});
+
+['btn-lang-menu', 'btn-lang-hud'].forEach((id) => {
+  const btn = document.getElementById(id);
+  if (btn) {
+    btn.addEventListener('click', () => {
+      toggleLang();
+      applyLanguageUI();
+      game.emitHudUpdate(true);
+    });
+  }
 });
 
 // Touch controls binding

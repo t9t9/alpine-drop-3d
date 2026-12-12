@@ -33,9 +33,9 @@
           <div id="hud-combo-track" class="hud-combo-track hidden">
             <div id="hud-combo-fill" class="hud-combo-fill"></div>
           </div>
-          <div class="hud-best">최고 <span id="hud-best">0</span></div>
+          <div class="hud-best"><span data-i18n="hudBest">최고</span> <span id="hud-best">0</span></div>
           <div class="hud-lives-row" aria-label="남은 보호 횟수">
-            <span class="hud-lives-label">보호</span>
+            <span class="hud-lives-label" data-i18n="hudShield">보호</span>
             <div id="hud-lives" class="hud-lives">
               <span class="life-pip active"></span>
               <span class="life-pip active"></span>
@@ -45,13 +45,16 @@
         </div>
 
         <div class="hud-actions">
-          <button id="btn-camera" class="hud-icon-btn" type="button" title="카메라 시점 전환 (C)">
+          <button id="btn-lang-hud" class="hud-icon-btn" type="button" title="Switch to English">
+            EN
+          </button>
+          <button id="btn-camera" class="hud-icon-btn" type="button" title="카메라 시점 전환 (C)" data-i18n="hudCameraBtn">
             시점 (C)
           </button>
           <button id="btn-mute" class="hud-icon-btn" type="button" title="사운드 켜기/끄기">
             사운드 켜짐
           </button>
-          <button id="btn-pause" class="hud-icon-btn" type="button" title="일시정지 (P / Esc)">
+          <button id="btn-pause" class="hud-icon-btn" type="button" title="일시정지 (P / Esc)" data-i18n="hudPauseBtn">
             일시정지
           </button>
         </div>
@@ -64,7 +67,7 @@
         <div id="zone-banner-sub" class="zone-banner-sub">평균 경사 26°</div>
       </div>
       <div id="air-indicator" class="air-indicator hidden">
-        공중 트릭! <span id="air-time">0.0s</span>
+        <span data-i18n="hudAirTrick">공중 트릭!</span> <span id="air-time">0.0s</span>
       </div>
 
       <footer class="hud-bottom">
@@ -74,18 +77,18 @@
             <span class="hud-speed-unit">km/h</span>
           </div>
           <div class="hud-metrics-line">
-            <span>활강 <strong id="hud-distance">0m</strong></span>
+            <span><span data-i18n="hudRun">활강</span> <strong id="hud-distance">0m</strong></span>
             <span class="hud-dot">·</span>
-            <span>고도 하강 <strong id="hud-drop">0m</strong></span>
+            <span><span data-i18n="hudDrop">고도 하강</span> <strong id="hud-drop">0m</strong></span>
           </div>
         </div>
 
         <div class="hud-key-hint">
-          <span><strong>A / D</strong> 카빙·스핀</span>
-          <span><strong>W</strong> 가속·플립</span>
-          <span><strong>S</strong> 브레이크</span>
-          <span><strong>Space</strong> 점프</span>
-          <span><strong>Shift</strong> 그랩</span>
+          <span><strong>A / D</strong> <span data-i18n="hintCarve">카빙·스핀</span></span>
+          <span><strong>W</strong> <span data-i18n="hintTuck">가속·플립</span></span>
+          <span><strong>S</strong> <span data-i18n="hintBrake">브레이크</span></span>
+          <span><strong>Space</strong> <span data-i18n="hintJump">점프</span></span>
+          <span><strong>Shift</strong> <span data-i18n="hintGrab">그랩</span></span>
         </div>
       </footer>
 
@@ -96,41 +99,44 @@
           <button class="touch-btn" data-touch="right" type="button">▶</button>
         </div>
         <div class="touch-group">
-          <button class="touch-btn touch-btn-accent" data-touch="jump" type="button">점프</button>
-          <button class="touch-btn" data-touch="grab" type="button">그랩</button>
+          <button class="touch-btn touch-btn-accent" data-touch="jump" type="button" data-i18n="touchJump">점프</button>
+          <button class="touch-btn" data-touch="grab" type="button" data-i18n="touchGrab">그랩</button>
         </div>
       </div>
     </div>
 
     <!-- Opening Summit Title Overlay -->
     <main id="menu-overlay" class="overlay overlay-menu">
+      <button id="btn-lang-menu" class="hud-icon-btn menu-lang-btn" type="button" title="Switch to English">
+        EN
+      </button>
       <div class="menu-content">
         <h1 class="hero-title">ALPINE DROP</h1>
-        <p class="hero-subtitle">눈 덮인 가파른 설산을 가르며 점프와 공중 트릭에 도전하세요.</p>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">눈 덮인 가파른 설산을 가르며 점프와 공중 트릭에 도전하세요.</p>
 
-        <button id="btn-start" class="primary-cta" type="button">활강 시작</button>
+        <button id="btn-start" class="primary-cta" type="button" data-i18n="startBtn">활강 시작</button>
 
         <div class="controls-grid" aria-label="조작 방법">
           <div class="control-item">
-            <span class="control-key">A / D 또는 ◀ / ▶</span>
-            <span class="control-desc">설원 카빙 / 공중 스핀</span>
+            <span class="control-key" data-i18n="ctrlMoveKey">A / D 또는 ◀ / ▶</span>
+            <span class="control-desc" data-i18n="ctrlMoveDesc">설원 카빙 / 공중 스핀</span>
           </div>
           <div class="control-item">
-            <span class="control-key">W / S 또는 ▲ / ▼</span>
-            <span class="control-desc">자세 숙여 가속 / 브레이크 / 공중 플립</span>
+            <span class="control-key" data-i18n="ctrlSpeedKey">W / S 또는 ▲ / ▼</span>
+            <span class="control-desc" data-i18n="ctrlSpeedDesc">자세 숙여 가속 / 브레이크 / 공중 플립</span>
           </div>
           <div class="control-item">
-            <span class="control-key">Space</span>
-            <span class="control-desc">점프 (점프대 끝에서 누르면 슈퍼 점프)</span>
+            <span class="control-key" data-i18n="ctrlJumpKey">Space</span>
+            <span class="control-desc" data-i18n="ctrlJumpDesc">점프 (점프대 끝에서 누르면 슈퍼 점프)</span>
           </div>
           <div class="control-item">
-            <span class="control-key">Shift 또는 E</span>
-            <span class="control-desc">공중 인디 그랩 보너스</span>
+            <span class="control-key" data-i18n="ctrlGrabKey">Shift 또는 E</span>
+            <span class="control-desc" data-i18n="ctrlGrabDesc">공중 인디 그랩 보너스</span>
           </div>
         </div>
 
         <div id="menu-best-row" class="menu-best hidden">
-          최고 기록 <strong id="menu-best-score">0</strong>점
+          <span data-i18n="menuBestPrefix">최고 기록</span> <strong id="menu-best-score">0</strong><span data-i18n="menuBestSuffix">점</span>
         </div>
       </div>
     </main>
@@ -138,11 +144,11 @@
     <!-- Pause Overlay -->
     <section id="pause-overlay" class="overlay overlay-modal hidden">
       <div class="modal-panel">
-        <h2 class="modal-title">일시정지</h2>
-        <p class="modal-desc">숨을 고르고 다시 가파른 설원으로 내려가세요.</p>
+        <h2 class="modal-title" data-i18n="pauseTitle">일시정지</h2>
+        <p class="modal-desc" data-i18n="pauseDesc">숨을 고르고 다시 가파른 설원으로 내려가세요.</p>
         <div class="modal-actions">
-          <button id="btn-resume" class="primary-cta" type="button">계속 활강</button>
-          <button id="btn-pause-restart" class="secondary-cta" type="button">처음부터 다시 (R)</button>
+          <button id="btn-resume" class="primary-cta" type="button" data-i18n="resumeBtn">계속 활강</button>
+          <button id="btn-pause-restart" class="secondary-cta" type="button" data-i18n="pauseRestartBtn">처음부터 다시 (R)</button>
         </div>
       </div>
     </section>
@@ -150,36 +156,36 @@
     <!-- Crash / Run Summary Overlay -->
     <section id="crash-overlay" class="overlay overlay-modal hidden">
       <div class="modal-panel">
-        <h2 class="modal-title">활강 종료</h2>
+        <h2 class="modal-title" data-i18n="crashTitle">활강 종료</h2>
         <p id="crash-reason" class="modal-desc">설산 장애물과 충돌했습니다.</p>
 
         <div class="result-score-wrap">
-          <div class="result-score-label">최종 점수</div>
+          <div class="result-score-label" data-i18n="resultScoreLabel">최종 점수</div>
           <div id="result-score" class="result-score">0</div>
-          <div id="result-new-best" class="result-new-best hidden">새 최고 기록 달성!</div>
+          <div id="result-new-best" class="result-new-best hidden" data-i18n="resultNewBest">새 최고 기록 달성!</div>
         </div>
 
         <div class="result-stats">
           <div class="stat-cell">
-            <span class="stat-label">활강 거리</span>
+            <span class="stat-label" data-i18n="statDistance">활강 거리</span>
             <strong id="stat-distance" class="stat-val">0m</strong>
           </div>
           <div class="stat-cell">
-            <span class="stat-label">고도 하강</span>
+            <span class="stat-label" data-i18n="statDrop">고도 하강</span>
             <strong id="stat-drop" class="stat-val">0m</strong>
           </div>
           <div class="stat-cell">
-            <span class="stat-label">최고 속도</span>
+            <span class="stat-label" data-i18n="statSpeed">최고 속도</span>
             <strong id="stat-speed" class="stat-val">0 km/h</strong>
           </div>
           <div class="stat-cell">
-            <span class="stat-label">성공 트릭</span>
+            <span class="stat-label" data-i18n="statTricks">성공 트릭</span>
             <strong id="stat-tricks" class="stat-val">0회</strong>
           </div>
         </div>
 
         <div class="modal-actions">
-          <button id="btn-restart" class="primary-cta" type="button">다시 활강 (Space)</button>
+          <button id="btn-restart" class="primary-cta" type="button" data-i18n="restartBtn">다시 활강 (Space)</button>
         </div>
       </div>
     </section>
