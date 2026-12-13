@@ -6,6 +6,12 @@ A 3D alpine snowboarding game built with **Three.js, WebGL PBR shaders, and proc
 
 ![ALPINE DROP Summit Title Screen](screenshots/01_title.png)
 
+## Gameplay Clips (640×480 · 2x Speed)
+
+| Close Chase Carving & Cliff Drop | 360° Spin + Indy Grab Tricks | Wide Alpine Canyon Run |
+| :---: | :---: | :---: |
+| ![Carving 2x](screenshots/gameplay_01_carving_2x.gif) | ![Tricks 2x](screenshots/gameplay_02_tricks_2x.gif) | ![Wide View 2x](screenshots/gameplay_03_dynamic_wide_2x.gif) |
+
 ## Screenshots
 
 | Close Chase View Carving | Slalom Speed Gate |

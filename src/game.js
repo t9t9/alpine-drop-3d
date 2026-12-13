@@ -645,9 +645,8 @@ export class SnowboardGame {
         p.grounded = true;
         p.grabbing = false;
 
-        // Evaluate flip orientation: forgiving rough-landing recovery (NEVER causes game over!)
-        const normalizedFlip = Math.abs(((p.flipAngle % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
-        const uprightError = Math.PI - normalizedFlip;
+        // Evaluate flip orientation: 0 rad = upright, PI rad = upside-down
+        const uprightError = Math.abs(((p.flipAngle % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
 
         if (p.airTime > 0.45 && uprightError > 1.55) {
           // Soft tumble recovery: brief slowdown & snow splash, zero life lost!

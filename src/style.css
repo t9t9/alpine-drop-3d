@@ -697,6 +697,29 @@ body {
   .hud-key-hint {
     display: none;
   }
+  .hud {
+    padding: 12px;
+  }
+  .hud-score-block {
+    padding: 9px 13px;
+    min-width: 148px;
+  }
+  .hud-score {
+    font-size: 1.5rem;
+  }
+  .hud-speed-block {
+    padding: 9px 13px;
+  }
+  #hud-speed {
+    font-size: 2rem;
+  }
+  .hud-icon-btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 760px) and (pointer: coarse) {
   .hud-bottom {
     margin-bottom: 76px;
   }

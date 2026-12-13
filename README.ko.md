@@ -6,6 +6,12 @@
 
 ![ALPINE DROP 타이틀 화면](screenshots/01_title.png)
 
+## 게임 플레이 GIF (640×480 · 2배속)
+
+| 근접 카빙 & 절벽 급강하 | 360° 스핀 · 인디 그랩 트릭 | 다이나믹 협곡 와이드 뷰 |
+| :---: | :---: | :---: |
+| ![카빙 2배속](screenshots/gameplay_01_carving_2x.gif) | ![트릭 2배속](screenshots/gameplay_02_tricks_2x.gif) | ![와이드 뷰 2배속](screenshots/gameplay_03_dynamic_wide_2x.gif) |
+
 ## 스크린샷
 
 | 근접 체이스 카빙 | 스피드 게이트 돌파 |
